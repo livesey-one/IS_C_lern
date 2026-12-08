@@ -9,7 +9,7 @@ int main(void) {
 
   // printf("Адрес: %p, Значение: %d\n", (void *)px, *px);
 
-  // return 0;
+  // return 0;s
   int x = 10;
   int *px = &x;
   px++;
