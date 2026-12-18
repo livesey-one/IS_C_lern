@@ -16,29 +16,20 @@
 #define WORLD_TOP (6.0f)
 
 typedef struct {
-  // Поля координат объекта по горизонтали и вертикали.
   float x, y;
-  // Поля скорости движения объекта по двум осям.
-  float vx, vy;
-  // Три компонента цвета RGB.
+  float vx, vy; // движение
   float r, g, b;
-  // Фаза колебания хвоста и тела рыбы.
   float phase;
-  // Счётчик времени до выпуска следующего пузыря.
-  float bubble_clock;
+  float bubble_clock; // Счётчик времени до выпуска следующего пузыря.
 } Fish;
 
 typedef struct {
-  // Поля координат объекта по горизонтали и вертикали.
   float x, y;
-  // Радиус пузырька.
   float radius;
-  // Скорость подъёма пузырька.
   float speed;
-  // Горизонтальное смещение пузырька.
-  float drift;
-  // Флаг активности пузырька: 1 — отображается, 0 — свободен.
+  float drift; // смещение пузырька
   int active;
+  // Флаг активности пузырька: 1 - отображается, 0 - свободен.
 } Bubble;
 
 // массив состояний рыб.
@@ -55,13 +46,10 @@ static float elapsed_time = 0.0f;
 
 // Рисует круг из треугольников.
 static void circle(float x, float y, float radius, int segments) {
-  // OpenGL-примитива указанного типа.
   glBegin(GL_TRIANGLE_FAN);
-  // координаты вершины геометрии.
   glVertex2f(x, y);
   // Цикл строит точки окружности по углам от 0 до 2π.
   for (int i = 0; i <= segments; ++i) {
-    // вызов функции для подготовки/обновления сцены.
     float a = 2.0f * (float)PI * (float)i / (float)segments;
     // координаты вершины геометрии.
     glVertex2f(x + cosf(a) * radius, y + sinf(a) * radius);
@@ -69,15 +57,6 @@ static void circle(float x, float y, float radius, int segments) {
   // передача вершин примитива.
   glEnd();
 }
-
-// Рисует отрезок.
-static void line(float x1, float y1, float x2, float y2) {
-  glBegin(GL_LINES);
-  glVertex2f(x1, y1);
-  glVertex2f(x2, y2);
-  glEnd();
-}
-
 // текст в окне
 static void draw_text(float x, float y, const char *text) {
   glRasterPos2f(x, y);
