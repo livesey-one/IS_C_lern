@@ -293,7 +293,7 @@ static void initialize(void) {
   }
   glClearColor(0.015f, 0.06f, 0.11f, 1.0f);          // вода
   glDisable(GL_DEPTH_TEST);                          // убираем глубину
-  glEnable(GL_BLEND);            q                    // прозрачность
+  glEnable(GL_BLEND);                                // прозрачность
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); // итоговый цвет
 }
 
