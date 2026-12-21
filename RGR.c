@@ -9,7 +9,7 @@
 
 #define FISH_COUNT 10
 #define MAX_BUBBLES 120
-#define PI 3.14159265358979323846
+#define PI 3.1415
 #define WORLD_LEFT (-10.0f)
 #define WORLD_RIGHT (10.0f)
 #define WORLD_BOTTOM (-6.0f)
